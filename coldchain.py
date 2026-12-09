@@ -7,6 +7,7 @@ import re
 import sqlite3
 from datetime import datetime
 from pathlib import Path
+from contextlib import contextmanager
 
 
 class ColdChainCoordinator:
@@ -54,11 +55,17 @@ class ColdChainCoordinator:
             if "pending_payload" not in columns:
                 db.execute("ALTER TABLE conversations ADD COLUMN pending_payload TEXT")
 
+    @contextmanager
     def _db(self):
         db = sqlite3.connect(self.db_path)
-        db.row_factory = sqlite3.Row
-        db.execute("PRAGMA foreign_keys=ON")
-        return db
+        try:
+            db.row_factory = sqlite3.Row
+            db.execute("PRAGMA foreign_keys=ON")
+            # Commit or roll back the transaction, then close the file handle.
+            with db:
+                yield db
+        finally:
+            db.close()
 
     @staticmethod
     def _batch_id(value: str) -> str:
