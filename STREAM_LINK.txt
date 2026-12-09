@@ -1,0 +1,3 @@
+Status: not recorded or uploaded.
+
+Required before submission: add the institutional-access Microsoft Stream URL after recording the 12–20 minute four-member demonstration. Test playback and faculty permissions. Add each member's timestamp in CONTRIBUTIONS.md and the report only after verifying the final recording.

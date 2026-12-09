@@ -1,0 +1,19 @@
+test_01_multi_turn_conversation_uses_active_batch_context (test_coldchain.ColdChainTests) ... ok
+test_02_in_range_reading_does_not_quarantine (test_coldchain.ColdChainTests) ... ok
+test_03_excursion_creates_incident_and_quarantines (test_coldchain.ColdChainTests) ... ok
+test_04_release_blocked_before_disposition (test_coldchain.ColdChainTests) ... ok
+test_05_release_allowed_only_after_release_disposition_and_is_simulated (test_coldchain.ColdChainTests) ... ok
+test_06_dispose_decision_cannot_be_released (test_coldchain.ColdChainTests) ... ok
+test_clarifies_missing_batch_and_keeps_temperature_context (test_coldchain.ColdChainTests) ... ok
+test_create_slot_filling_does_not_repeat_supplied_fields (test_coldchain.ColdChainTests) ... ok
+test_negative_bad_timestamp_is_rejected (test_coldchain.ColdChainTests) ... ok
+test_negative_invalid_range_is_rejected (test_coldchain.ColdChainTests) ... ok
+test_negative_unknown_batch_is_rejected (test_coldchain.ColdChainTests) ... ok
+test_nonfinite_temperatures_are_rejected (test_coldchain.ColdChainTests) ... ok
+test_unknown_batch_clarification_does_not_claim_saved_reading (test_coldchain.ColdChainTests) ... ok
+test_unknown_request_fails_gracefully_without_action (test_coldchain.ColdChainTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.706s
+
+OK

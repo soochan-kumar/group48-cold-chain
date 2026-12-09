@@ -1,0 +1,43 @@
+{
+  "description": "Representative rule-based intent/entity examples for the Phase I pattern parser. This file is a design and acceptance reference, not a trained NLU model or a claim of language coverage.",
+  "intents": [
+    {
+      "name": "create_batch",
+      "examples": [
+        {"text": "create batch B-02 product demo item min 0 max 10", "entities": {"batch_id": "B-02", "product": "demo item", "min_temp_c": 0, "max_temp_c": 10}},
+        {"text": "create batch B-03", "entities": {"batch_id": "B-03"}},
+        {"text": "demo yogurt", "context": "pending product slot", "entities": {"product": "demo yogurt"}}
+      ]
+    },
+    {
+      "name": "record_temperature",
+      "examples": [
+        {"text": "temperature is 12 C", "entities": {"temperature_c": 12}, "context": "uses active batch or asks for batch ID"},
+        {"text": "12 C", "context": "pending temperature slot", "entities": {"temperature_c": 12}},
+        {"text": "temperature is 5 C for batch B-03", "entities": {"temperature_c": 5, "batch_id": "B-03"}}
+      ]
+    },
+    {
+      "name": "show_batch",
+      "examples": [
+        {"text": "show batch B-02", "entities": {"batch_id": "B-02"}},
+        {"text": "status of batch B-03", "entities": {"batch_id": "B-03"}}
+      ]
+    },
+    {
+      "name": "record_disposition",
+      "examples": [
+        {"text": "record disposition HOLD for batch B-02 reviewer Sam reason inspect again", "entities": {"decision": "HOLD", "batch_id": "B-02", "reviewer": "Sam", "reason": "inspect again"}}
+      ]
+    },
+    {
+      "name": "release_batch",
+      "examples": [
+        {"text": "release batch B-02 reviewer Sam", "entities": {"batch_id": "B-02", "reviewer": "Sam"}}
+      ]
+    },
+    {"name": "help", "examples": [{"text": "help", "entities": {}}]},
+    {"name": "cancel", "examples": [{"text": "cancel", "entities": {}}]},
+    {"name": "fallback", "examples": [{"text": "forecast next week's delivery", "entities": {}, "expected": "No action taken; supported request types are offered."}]}
+  ]
+}
