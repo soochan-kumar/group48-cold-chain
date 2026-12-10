@@ -15,19 +15,27 @@ The limits are classroom fixtures, not food-safety standards. The app does not a
 
 ## Architecture and technology
 
-The interactive Python CLI passes text to a deterministic pattern-based intent and entity parser. It stores the active batch and any incomplete creation or reading request in SQLite. Business methods validate inputs, apply the workflow state machine, save records and return a response that distinguishes blocked, successful and simulated operations. There is no hosted model, external API or hidden inference step; this keeps the Phase I run local and reproducible.
+The Python CLI and Streamlit chat interface pass text to a deterministic pattern-based intent and entity parser. The application stores the active batch and any incomplete creation or reading request in SQLite. Business methods validate inputs, apply the workflow state machine, save records and return a response that distinguishes blocked, successful and simulated operations. There is no hosted model, external API or hidden inference step; this keeps the Phase I run local and reproducible.
 
 See [design and requirements](DESIGN.md), [intent/entity examples](docs/intent_examples.json), [architecture diagram](docs/architecture.svg), and [dialogue flow](docs/dialogue_flow.svg).
 
 ## Run locally
 
-Requires Python 3.10 or newer. The project uses only the Python standard library.
+Requires Python 3.10 or newer. The coordinator uses the Python standard library; the Streamlit interface uses the `streamlit` dependency in `requirements.txt`.
 
 ```powershell
 cd group48-cold-chain
 python -m pip install -r requirements.txt
 python cli.py
 ```
+
+To launch the browser chat interface instead of the CLI:
+
+```powershell
+python -m streamlit run app.py
+```
+
+The Streamlit interface stores its demo conversation data in `data/streamlit-demo.sqlite3`.
 
 The database defaults to `data/coldchain.sqlite3`. To use a separate demo database:
 
@@ -71,6 +79,7 @@ The current acceptance suite contains 14 tests for positive workflows, multi-tur
 
 - `coldchain.py` — SQLite persistence, dialogue/session handling, validation and state transitions.
 - `cli.py` — interactive command-line interface.
+- `app.py` — Streamlit chat interface.
 - `tests/` — executable functional and negative tests.
 - `docs/` — architecture, conversation flow and intent examples.
 - `evidence/` — reproducible local outputs; add the team’s Prayogshala screenshots and Stream details here.
